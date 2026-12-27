@@ -36,16 +36,14 @@
 
 ## 快速使用（推荐）
 
-1. 前往 [Releases](../../releases/latest) 下载 `San7Kbd-v1.0.0.zip` 并解压，得到 `San7Kbd/` 目录：
+1. 前往 [Releases](../../releases/latest) 下载 `San7PKCN.zip` 并解压，得到 4 个文件（请放在同一目录）：
    ```
-   San7Kbd/
-   ├─ San7Kbd.exe    启动器（无窗口）
-   ├─ San7Kbd.dll    输入修复 + 私有字体加载
-   ├─ San7CN.ttf     重映射简体字体
-   ├─ San7Kbd.ico    图标资源（可选）
-   ├─ README.md
-   └─ src/           源码
+   San7Kbd.exe    启动器（无窗口）
+   San7Kbd.dll    输入修复 + 私有字体加载
+   San7CN.ttf     重映射简体字体
+   San7Kbd.ico    图标资源（可选）
    ```
+   （`README.md` 与 `src/` 见本仓库，不在压缩包内。）
 2. **双击 `San7Kbd.exe`** —— 它会通过 `steam://rungameid/628030` 启动游戏，并自动挂好钩子。
 3. 正常游玩：界面为简体；登录武将时可正常输入中文。
 
@@ -237,6 +235,6 @@ A：只针对 **Steam 版 三國志VII with 威力加強版（AppID 628030）** 
 - **Zero install**: the DLL privately loads `San7CN.ttf` into the game process via `AddFontResourceExA(..., FR_PRIVATE, ...)`; no registry or system font changes.
 - **Launcher**: `San7Kbd.exe` starts the game via `steam://rungameid/628030`, hooks it, and exits when the game exits.
 
-Grab `San7Kbd-v1.0.0.zip` from [Releases](../../releases/latest), extract, and double-click `San7Kbd.exe`. Keep `San7Kbd.exe`, `San7Kbd.dll` and `San7CN.ttf` together. Launching the game directly from Steam will *not* apply the fixes.
+Grab `San7PKCN.zip` from [Releases](../../releases/latest), extract, and double-click `San7Kbd.exe`. Keep `San7Kbd.exe`, `San7Kbd.dll` and `San7CN.ttf` together. Launching the game directly from Steam will *not* apply the fixes.
 
 </details>
