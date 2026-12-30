@@ -1,9 +1,10 @@
-/* winmm_proxy.c —— San7Deck：Steam Deck / Proton(Wine) 用的 San7WPK.exe 代理 winmm.dll (32 位)
+/* winmm_proxy.c —— 三国志VII / VIII 威力加强版 简体补丁：游戏目录代理 winmm.dll (32 位)
+ *   适用：Windows 10/11 与 Steam Deck (SteamOS / Proton(Wine)) 通用；San7WPK.exe / San8WPK.exe 通用。
  *
- * 作用（与 Windows 版 San7Kbd.exe + San7Kbd.dll 等价，但无需启动器）：
- *   1. 进程启动后由工作线程把同目录的 San7CN.ttf 以 FR_PRIVATE 方式
+ * 作用（无需启动器、无需安装字体）：
+ *   1. 进程启动后由工作线程把同目录的 SanPKCN.ttf 以 FR_PRIVATE 方式
  *      加载进本进程 —— 界面 Big5 动态文本显示为简体；
- *   2. 后台线程等待 KOEI_SAN7PKWINDOW 出现，对游戏线程挂 WH_CALLWNDPROC 钩子，
+ *   2. 后台线程等待本进程主窗口出现（三国志7/8 通用，不依赖窗口类名），挂 WH_CALLWNDPROC 钩子，
  *      并轮询枚举本进程窗口做子类化兜底（两种路径都加临界区，避免重复子类化）；
  *      在窗口过程里把 WM_IME_CHAR 的 GBK 双字节转成对应 Big5 字节对
  *      （张 0xD5C5 -> 張 0xB169），使「登录武将」等处的中文输入按 Big5 存储、
@@ -14,8 +15,10 @@
  *      保证游戏声音与 CD 音轨行为不变（导出数必须完整：启动器/Steam 组件会导入
  *      我们没列出的 winmm 函数，缺一个就会导致加载失败）。
  *
- * 部署（Deck）：winmm.dll + San7CN.ttf 放到游戏目录，Steam 启动选项加
- *   WINEDLLOVERRIDES="winmm=n,b" LC_ALL=zh_CN.UTF-8 %command%
+ * 部署：
+ *   Windows   : 把 winmm.dll + SanPKCN.ttf 复制进游戏目录（Steam 启动即可，应用目录优先加载）。
+ *   Steam Deck: 同上，另加 Steam 启动选项
+ *               WINEDLLOVERRIDES="winmm=n,b" LC_ALL=zh_CN.UTF-8 %command%
  */
 
 #include <windows.h>
@@ -94,16 +97,16 @@ static void LoadPrivateFont(void)
     if (n == 0 || n >= MAX_PATH) return;
     p = dir + n;
     while (p > dir && *(p - 1) != '\\') p--;
-    strcpy(p, "San7CN.ttf");
+    strcpy(p, "SanPKCN.ttf");
     if (g_pAddFont(dir, FR_PRIVATE, 0) > 0) {
         strcpy(g_fontpath, dir);
         g_fontloaded = 1;
         return;
     }
-    /* 回退：上级目录 ..\San7CN.ttf */
+    /* 回退：上级目录 ..\SanPKCN.ttf */
     p = strrchr(dir, '\\');
     if (p) {
-        strcpy(p + 1, "..\\San7CN.ttf");
+        strcpy(p + 1, "..\\SanPKCN.ttf");
         if (g_pAddFont(dir, FR_PRIVATE, 0) > 0) {
             strcpy(g_fontpath, dir);
             g_fontloaded = 1;
@@ -251,6 +254,7 @@ static BOOL CALLBACK EnumTopCb(HWND h, LPARAM l)
     (void)l;
     GetWindowThreadProcessId(h, &pid);
     if (pid == GetCurrentProcessId()) {
+        if (!g_main && IsWindowVisible(h)) g_main = h; /* 本进程任意主窗口：三国志7/8 通用，不依赖窗口类名 */
         EnsureSubclass(h);
         EnumChildWindows(h, EnumChildCb, 0);
     }
@@ -267,15 +271,9 @@ static DWORD WINAPI Worker(LPVOID arg)
         Sleep(120);
         if (!g_fontloaded && tries < 100) { tries++; LoadPrivateFont(); }
         EnumWindows(EnumTopCb, 0);
-        if (!g_hook) {
-            HWND mw = FindWindowA("KOEI_SAN7PKWINDOW", NULL);
-            if (mw) {
-                DWORD tid = GetWindowThreadProcessId(mw, NULL);
-                g_main = mw;
-                g_hook = SetWindowsHookExA(4 /*WH_CALLWNDPROC*/, CallWndProc, g_self, tid);
-            }
-        } else if (g_main && !IsWindow(g_main) && g_nw == 0) {
-            break; /* 主窗口已销毁：退出线程，避免卸载期间还在枚举窗口 */
+        if (!g_hook && g_main) {
+            DWORD tid = GetWindowThreadProcessId(g_main, NULL);
+            if (tid) g_hook = SetWindowsHookExA(4 /*WH_CALLWNDPROC*/, CallWndProc, g_self, tid);
         }
     }
     return 0;

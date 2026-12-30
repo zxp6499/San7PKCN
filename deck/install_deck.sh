@@ -1,84 +1,105 @@
 #!/usr/bin/env bash
-# install_deck.sh —— Steam Deck (SteamOS) 版《三國志VII 威力加強版》简体补丁安装脚本
+# install_deck.sh —— Steam Deck (SteamOS) / Linux 下部署《三國志VII / VIII 威力加強版》简体补丁
 #
-# 用法（在 San7Deck 目录里）：
-#   bash install_deck.sh            # 自动找游戏目录并安装 winmm.dll + San7CN.ttf
-#   bash install_deck.sh /path/to/San7WPK   # 手动指定游戏目录
-#   bash install_deck.sh --uninstall        # 卸载（删除游戏目录里的 winmm.dll 和 San7CN.ttf）
+# 用法（在 SanPKCN 目录里）：
+#   bash install_deck.sh                    # 自动找全部游戏目录（San7WPK / San8WPK）并安装
+#   bash install_deck.sh /path/to/San7WPK   # 手动指定游戏目录（San7WPK 或 San8WPK 均可）
+#   bash install_deck.sh --uninstall        # 卸载（删除游戏目录里的 winmm.dll 和 SanPKCN.ttf）
 #
-# 说明：不修改游戏原有任何文件，只在游戏目录新增两个文件：
-#   winmm.dll    —— 转发全部 winmm 导出 + 进程私有加载字体 + 输入修复钩子
-#   San7CN.ttf   —— 重映射简体字体（重命名后的「細明體」显示为简体）
+# 安装内容（不改游戏原有文件，只在游戏目录新增两个文件）：
+#   winmm.dll    —— 转发全部 winmm 导出 + 进程私有加载字体 + 输入修复钩子（三国志7/8 通用）
+#   SanPKCN.ttf  —— 重映射简体字体（游戏请求的「細明體」在简体代码页下显示为简体）
+#
+# 装完后还要在 Steam 里给对应游戏加启动选项：
+#   WINEDLLOVERRIDES="winmm=n,b" LC_ALL=zh_CN.UTF-8 %command%
 set -u
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 UNINSTALL=0
-GAME=""
+MANUAL=""
 for a in "$@"; do
   case "$a" in
     --uninstall|-u) UNINSTALL=1 ;;
-    *) GAME="$a" ;;
+    *) MANUAL="$a" ;;
   esac
 done
 
-find_game() {
-  local c vdf p
-  for c in \
-    "$HOME/.steam/steam/steamapps/common/San7WPK" \
-    "$HOME/.local/share/Steam/steamapps/common/San7WPK" \
-    "$HOME/.steam/root/steamapps/common/San7WPK" \
-    "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/San7WPK" \
-    "/run/media/mmcblk0p1/steamapps/common/San7WPK"; do
-    if [ -f "$c/San7WPK.exe" ]; then echo "$c"; return 0; fi
+GAME_DIRS=()
+add_dir() {
+  local d="$1" e
+  [ -d "$d" ] || return 0
+  if [ -f "$d/San7WPK.exe" ] || [ -f "$d/San8WPK.exe" ]; then
+    for e in ${GAME_DIRS[@]+"${GAME_DIRS[@]}"}; do [ "$e" = "$d" ] && return 0; done
+    GAME_DIRS+=("$d")
+  fi
+}
+
+find_games() {
+  local b p vdf
+  for b in \
+    "$HOME/.steam/steam/steamapps" \
+    "$HOME/.local/share/Steam/steamapps" \
+    "$HOME/.steam/root/steamapps" \
+    "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps" \
+    "/run/media/mmcblk0p1/steamapps"; do
+    add_dir "$b/common/San7WPK"
+    add_dir "$b/common/San8WPK"
   done
   for vdf in \
     "$HOME/.steam/steam/steamapps/libraryfolders.vdf" \
     "$HOME/.local/share/Steam/steamapps/libraryfolders.vdf" \
-    "$HOME/.steam/root/steamapps/libraryfolders.vdf"; do
+    "$HOME/.steam/root/steamapps/libraryfolders.vdf" \
+    "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/libraryfolders.vdf"; do
     [ -f "$vdf" ] || continue
     while IFS= read -r p; do
       p="$(printf '%s' "$p" | sed 's/\\\\/\//g')"
-      if [ -f "$p/steamapps/common/San7WPK/San7WPK.exe" ]; then
-        echo "$p/steamapps/common/San7WPK"; return 0
-      fi
+      add_dir "$p/steamapps/common/San7WPK"
+      add_dir "$p/steamapps/common/San8WPK"
     done < <(grep -oE '"path"[[:space:]]+"[^"]+"' "$vdf" 2>/dev/null | sed -E 's/.*"path"[[:space:]]+"([^"]+)".*/\1/')
   done
-  return 1
 }
 
-if [ -z "$GAME" ]; then
-  GAME="$(find_game)" || {
-    echo "未找到游戏目录（steamapps/common/San7WPK）。"
-    echo "请手动指定： bash install_deck.sh /路径/到/San7WPK"
+if [ -n "$MANUAL" ]; then
+  if [ ! -f "$MANUAL/San7WPK.exe" ] && [ ! -f "$MANUAL/San8WPK.exe" ]; then
+    echo "错误： $MANUAL 里没有 San7WPK.exe 或 San8WPK.exe，请指向游戏目录。"
     exit 1
-  }
+  fi
+  GAME_DIRS+=("$MANUAL")
+else
+  find_games
 fi
-if [ ! -f "$GAME/San7WPK.exe" ]; then
-  echo "错误： $GAME 里没有 San7WPK.exe，请确认指向的是游戏目录。"
+
+if [ "${#GAME_DIRS[@]}" = "0" ]; then
+  echo "未找到游戏目录（steamapps/common/San7WPK 或 San8WPK）。"
+  echo "请手动指定： bash install_deck.sh /路径/到/San7WPK   （或 San8WPK）"
   exit 1
 fi
 
 if [ "$UNINSTALL" = "1" ]; then
-  rm -f "$GAME/winmm.dll" "$GAME/San7CN.ttf"
-  echo "已从 $GAME 移除 winmm.dll 和 San7CN.ttf。"
-  echo "别忘了到 Steam 里清掉该游戏的启动选项。"
+  for g in "${GAME_DIRS[@]}"; do
+    rm -f "$g/winmm.dll" "$g/SanPKCN.ttf"
+    echo "已从 $g 移除 winmm.dll 和 SanPKCN.ttf。"
+  done
+  echo "别忘了到 Steam 里清掉对应游戏的启动选项。"
   exit 0
 fi
 
-for f in winmm.dll San7CN.ttf; do
+for f in winmm.dll SanPKCN.ttf; do
   if [ ! -f "$HERE/$f" ]; then
-    echo "错误：缺少文件 $HERE/$f（请把 San7Deck.zip 完整解压后在本目录运行）"
+    echo "错误：缺少文件 $HERE/$f（请把 SanPKCN.zip 完整解压后在本目录运行）"
     exit 1
   fi
 done
 
-cp -f "$HERE/winmm.dll" "$GAME/winmm.dll"
-cp -f "$HERE/San7CN.ttf" "$GAME/San7CN.ttf"
-echo "已安装到： $GAME"
-echo "  winmm.dll ($(wc -c < "$GAME/winmm.dll" | tr -d ' ') 字节)"
-echo "  San7CN.ttf ($(wc -c < "$GAME/San7CN.ttf" | tr -d ' ') 字节)"
+for g in "${GAME_DIRS[@]}"; do
+  cp -f "$HERE/winmm.dll" "$g/winmm.dll"
+  cp -f "$HERE/SanPKCN.ttf" "$g/SanPKCN.ttf"
+  echo "已安装到： $g"
+done
+echo "  winmm.dll ($(wc -c < "$HERE/winmm.dll" | tr -d ' ') 字节)"
+echo "  SanPKCN.ttf ($(wc -c < "$HERE/SanPKCN.ttf" | tr -d ' ') 字节)"
 echo
-echo "最后一步（只需做一次）：Steam 库里右键「三國志VII 威力加強版」→ 属性 → 通用 → 启动选项，粘贴："
+echo "最后一步（每个装了的游戏各做一次）：Steam 库右键游戏 → 属性 → 通用 → 启动选项，粘贴："
 echo
 echo '  WINEDLLOVERRIDES="winmm=n,b" LC_ALL=zh_CN.UTF-8 %command%'
 echo
