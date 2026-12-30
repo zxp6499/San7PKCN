@@ -63,6 +63,36 @@
 
 ---
 
+## Steam Deck（SteamOS / Proton）版本
+
+Deck 上不能用 Windows 启动器注入，改用 **`winmm.dll` 代理（32 位）**：放到游戏目录，
+`WINEDLLOVERRIDES="winmm=n,b"` 让 Proton 在游戏启动时加载它；它把所有 winmm 调用按原参
+转发给系统 winmm（声音/CD 不变），同时把 `San7CN.ttf` 私有加载进游戏并挂窗口钩子修输入。
+**不需要装字体、不需要启动器程序。**
+
+1. 在 [Releases](../../releases/latest) 下载 **`San7Deck.zip`** 并解压到 Deck（如 `~/Downloads/San7Deck`）。
+2. 桌面模式打开 Konsole：
+   ```bash
+   cd ~/Downloads/San7Deck
+   bash install_deck.sh          # 自动把 winmm.dll + San7CN.ttf 复制进 steamapps/common/San7WPK
+   ```
+3. 游戏 → 属性 → 通用 → 启动选项，粘贴：
+   ```
+   WINEDLLOVERRIDES="winmm=n,b" LC_ALL=zh_CN.UTF-8 %command%
+   ```
+4. 启动游戏 → 启动器点 **開始遊戲** → 显示模式选 **全螢幕顯示 / 視窗顯示**。
+
+| 启动器（位图仍为繁体，正常） | 登錄武將输入 `zhang` → 张 |
+|:---:|:---:|
+| ![Deck 启动器](docs/deck_launcher.png) | ![Deck 输入](docs/deck_input.png) |
+
+- `LC_ALL=zh_CN.UTF-8` 是必需的：它决定 Proton 里游戏的 ANSI 代码页是 936（字体映射的前提），与系统语言无关。
+- 卸载：`bash install_deck.sh --uninstall`（删掉游戏目录里的两个文件），再清掉启动选项。
+- Deck 上的中文输入依赖虚拟键盘/输入法把字符按 `WM_IME_CHAR` 或 Unicode `WM_CHAR` 送进游戏（两种都已处理），
+  真机表现以实测为准；英文数字输入不受影响。详见 [`deck/README.md`](deck/README.md)。
+
+---
+
 ## 工作原理
 
 ### 1. 为什么会乱码
@@ -128,6 +158,15 @@ San7PKCN/
 │  ├─ build_icon.py     生成 San7Kbd.ico（需 tools/san7_original.ico）
 │  ├─ apply_icon.py     把 ico 写入 San7Kbd.exe 资源
 │  └─ san7_original.ico 从 San7WPK.exe 提取的原版图标
+├─ deck/                Steam Deck（SteamOS / Proton）版本
+│  ├─ src/winmm_proxy.c       代理 winmm.dll：转发 199 个导出 + 私有字体 + 输入钩子
+│  ├─ src/winmm_exports.inc   导出转发桩（由 tools/gen_winmm_exports.py 生成）
+│  ├─ src/winmm_protos.json   各导出参数个数（来自 Wine winmm.spec 签名）
+│  ├─ src/fix_exports.py      把 TCC 的 `_name@N` 导出名改回 `name`
+│  ├─ tools/gen_winmm_exports.py
+│  ├─ install_deck.sh         一键安装 / 卸载脚本
+│  ├─ build.sh                用 32 位 TCC 重编 winmm.dll
+│  └─ README.md               Deck 使用说明
 ├─ docs/                README 配图
 └─ LICENSE              Apache-2.0
 ```
@@ -213,6 +252,7 @@ A：只针对 **Steam 版 三國志VII with 威力加強版（AppID 628030）** 
 
 ## 版本历史
 
+- **v1.0.0 + Deck 版**（2026-12-30）：新增 `San7Deck.zip`（Steam Deck / Proton 用的 `winmm.dll` 代理方案，免安装字体、免启动器）。
 - **v1.0.0**（2026-12-27）：首次发布 —— 重映射字体界面简体化、输入修复、免安装（进程私有字体）、自定义「简」字印章图标。详见 [Releases](../../releases/latest)。
 
 ---

@@ -1,0 +1,823 @@
+{
+"CloseDriver": [
+"long",
+"long",
+"long"
+],
+"DefDriverProc": [
+"long",
+"long",
+"long",
+"long",
+"long"
+],
+"DriverCallback": [
+"long",
+"long",
+"long",
+"long",
+"long",
+"long",
+"long"
+],
+"DrvClose": [
+"long",
+"long",
+"long"
+],
+"DrvDefDriverProc": [
+"long",
+"long",
+"long",
+"long",
+"long"
+],
+"DrvGetModuleHandle": [
+"long"
+],
+"DrvOpen": [
+"wstr",
+"wstr",
+"long"
+],
+"DrvOpenA": [
+"str",
+"str",
+"long"
+],
+"DrvSendMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"GetDriverFlags": [
+"long"
+],
+"GetDriverModuleHandle": [
+"long"
+],
+"OpenDriver": [
+"wstr",
+"wstr",
+"long"
+],
+"OpenDriverA": [
+"str",
+"str",
+"long"
+],
+"PlaySound": [
+"ptr",
+"long",
+"long"
+],
+"PlaySoundA": [
+"ptr",
+"long",
+"long"
+],
+"PlaySoundW": [
+"ptr",
+"long",
+"long"
+],
+"SendDriverMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"auxGetDevCapsA": [
+"long",
+"ptr",
+"long"
+],
+"auxGetDevCapsW": [
+"long",
+"ptr",
+"long"
+],
+"auxGetNumDevs": [],
+"auxGetVolume": [
+"long",
+"ptr"
+],
+"auxOutMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"auxSetVolume": [
+"long",
+"long"
+],
+"joyConfigChanged": [
+"long"
+],
+"joyGetDevCapsA": [
+"long",
+"ptr",
+"long"
+],
+"joyGetDevCapsW": [
+"long",
+"ptr",
+"long"
+],
+"joyGetNumDevs": [],
+"joyGetPos": [
+"long",
+"ptr"
+],
+"joyGetPosEx": [
+"long",
+"ptr"
+],
+"joyGetThreshold": [
+"long",
+"ptr"
+],
+"joyReleaseCapture": [
+"long"
+],
+"joySetCapture": [
+"long",
+"long",
+"long",
+"long"
+],
+"joySetThreshold": [
+"long",
+"long"
+],
+"mciDriverNotify": [
+"long",
+"long",
+"long"
+],
+"mciDriverYield": [
+"long"
+],
+"mciExecute": [
+"str"
+],
+"mciFreeCommandResource": [
+"long"
+],
+"mciGetCreatorTask": [
+"long"
+],
+"mciGetDeviceIDA": [
+"str"
+],
+"mciGetDeviceIDFromElementIDA": [
+"long",
+"str"
+],
+"mciGetDeviceIDFromElementIDW": [
+"long",
+"wstr"
+],
+"mciGetDeviceIDW": [
+"wstr"
+],
+"mciGetDriverData": [
+"long"
+],
+"mciGetErrorStringA": [
+"long",
+"ptr",
+"long"
+],
+"mciGetErrorStringW": [
+"long",
+"ptr",
+"long"
+],
+"mciGetYieldProc": [
+"long",
+"ptr"
+],
+"mciLoadCommandResource": [
+"long",
+"wstr",
+"long"
+],
+"mciSendCommandA": [
+"long",
+"long",
+"long",
+"long"
+],
+"mciSendCommandW": [
+"long",
+"long",
+"long",
+"long"
+],
+"mciSendStringA": [
+"str",
+"ptr",
+"long",
+"long"
+],
+"mciSendStringW": [
+"wstr",
+"ptr",
+"long",
+"long"
+],
+"mciSetDriverData": [
+"long",
+"long"
+],
+"mciSetYieldProc": [
+"long",
+"ptr",
+"long"
+],
+"midiConnect": [
+"long",
+"long",
+"ptr"
+],
+"midiDisconnect": [
+"long",
+"long",
+"ptr"
+],
+"midiInAddBuffer": [
+"long",
+"ptr",
+"long"
+],
+"midiInClose": [
+"long"
+],
+"midiInGetDevCapsA": [
+"long",
+"ptr",
+"long"
+],
+"midiInGetDevCapsW": [
+"long",
+"ptr",
+"long"
+],
+"midiInGetErrorTextA": [
+"long",
+"ptr",
+"long"
+],
+"midiInGetErrorTextW": [
+"long",
+"ptr",
+"long"
+],
+"midiInGetID": [
+"long",
+"ptr"
+],
+"midiInGetNumDevs": [],
+"midiInMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"midiInOpen": [
+"ptr",
+"long",
+"long",
+"long",
+"long"
+],
+"midiInPrepareHeader": [
+"long",
+"ptr",
+"long"
+],
+"midiInReset": [
+"long"
+],
+"midiInStart": [
+"long"
+],
+"midiInStop": [
+"long"
+],
+"midiInUnprepareHeader": [
+"long",
+"ptr",
+"long"
+],
+"midiOutCacheDrumPatches": [
+"long",
+"long",
+"ptr",
+"long"
+],
+"midiOutCachePatches": [
+"long",
+"long",
+"ptr",
+"long"
+],
+"midiOutClose": [
+"long"
+],
+"midiOutGetDevCapsA": [
+"long",
+"ptr",
+"long"
+],
+"midiOutGetDevCapsW": [
+"long",
+"ptr",
+"long"
+],
+"midiOutGetErrorTextA": [
+"long",
+"ptr",
+"long"
+],
+"midiOutGetErrorTextW": [
+"long",
+"ptr",
+"long"
+],
+"midiOutGetID": [
+"long",
+"ptr"
+],
+"midiOutGetNumDevs": [],
+"midiOutGetVolume": [
+"long",
+"ptr"
+],
+"midiOutLongMsg": [
+"long",
+"ptr",
+"long"
+],
+"midiOutMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"midiOutOpen": [
+"ptr",
+"long",
+"long",
+"long",
+"long"
+],
+"midiOutPrepareHeader": [
+"long",
+"ptr",
+"long"
+],
+"midiOutReset": [
+"long"
+],
+"midiOutSetVolume": [
+"long",
+"long"
+],
+"midiOutShortMsg": [
+"long",
+"long"
+],
+"midiOutUnprepareHeader": [
+"long",
+"ptr",
+"long"
+],
+"midiStreamClose": [
+"long"
+],
+"midiStreamOpen": [
+"ptr",
+"ptr",
+"long",
+"long",
+"long",
+"long"
+],
+"midiStreamOut": [
+"long",
+"ptr",
+"long"
+],
+"midiStreamPause": [
+"long"
+],
+"midiStreamPosition": [
+"long",
+"ptr",
+"long"
+],
+"midiStreamProperty": [
+"long",
+"ptr",
+"long"
+],
+"midiStreamRestart": [
+"long"
+],
+"midiStreamStop": [
+"long"
+],
+"mixerClose": [
+"long"
+],
+"mixerGetControlDetailsA": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetControlDetailsW": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetDevCapsA": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetDevCapsW": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetID": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetLineControlsA": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetLineControlsW": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetLineInfoA": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetLineInfoW": [
+"long",
+"ptr",
+"long"
+],
+"mixerGetNumDevs": [],
+"mixerMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"mixerOpen": [
+"ptr",
+"long",
+"long",
+"long",
+"long"
+],
+"mixerSetControlDetails": [
+"long",
+"ptr",
+"long"
+],
+"mmGetCurrentTask": [],
+"mmTaskBlock": [
+"long"
+],
+"mmTaskCreate": [
+"ptr",
+"ptr",
+"long"
+],
+"mmTaskSignal": [
+"long"
+],
+"mmTaskYield": [],
+"mmioAdvance": [
+"long",
+"ptr",
+"long"
+],
+"mmioAscend": [
+"long",
+"ptr",
+"long"
+],
+"mmioClose": [
+"long",
+"long"
+],
+"mmioCreateChunk": [
+"long",
+"ptr",
+"long"
+],
+"mmioDescend": [
+"long",
+"ptr",
+"ptr",
+"long"
+],
+"mmioFlush": [
+"long",
+"long"
+],
+"mmioGetInfo": [
+"long",
+"ptr",
+"long"
+],
+"mmioInstallIOProcA": [
+"long",
+"ptr",
+"long"
+],
+"mmioInstallIOProcW": [
+"long",
+"ptr",
+"long"
+],
+"mmioOpenA": [
+"str",
+"ptr",
+"long"
+],
+"mmioOpenW": [
+"wstr",
+"ptr",
+"long"
+],
+"mmioRead": [
+"long",
+"ptr",
+"long"
+],
+"mmioRenameA": [
+"str",
+"str",
+"ptr",
+"long"
+],
+"mmioRenameW": [
+"wstr",
+"wstr",
+"ptr",
+"long"
+],
+"mmioSeek": [
+"long",
+"long",
+"long"
+],
+"mmioSendMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"mmioSetBuffer": [
+"long",
+"ptr",
+"long",
+"long"
+],
+"mmioSetInfo": [
+"long",
+"ptr",
+"long"
+],
+"mmioStringToFOURCCA": [
+"str",
+"long"
+],
+"mmioStringToFOURCCW": [
+"wstr",
+"long"
+],
+"mmioWrite": [
+"long",
+"ptr",
+"long"
+],
+"mmsystemGetVersion": [],
+"sndPlaySoundA": [
+"ptr",
+"long"
+],
+"sndPlaySoundW": [
+"ptr",
+"long"
+],
+"timeBeginPeriod": [
+"long"
+],
+"timeEndPeriod": [
+"long"
+],
+"timeGetDevCaps": [
+"ptr",
+"long"
+],
+"timeGetSystemTime": [
+"ptr",
+"long"
+],
+"timeGetTime": [],
+"timeKillEvent": [
+"long"
+],
+"timeSetEvent": [
+"long",
+"long",
+"ptr",
+"long",
+"long"
+],
+"waveInAddBuffer": [
+"long",
+"ptr",
+"long"
+],
+"waveInClose": [
+"long"
+],
+"waveInGetDevCapsA": [
+"long",
+"ptr",
+"long"
+],
+"waveInGetDevCapsW": [
+"long",
+"ptr",
+"long"
+],
+"waveInGetErrorTextA": [
+"long",
+"ptr",
+"long"
+],
+"waveInGetErrorTextW": [
+"long",
+"ptr",
+"long"
+],
+"waveInGetID": [
+"long",
+"ptr"
+],
+"waveInGetNumDevs": [],
+"waveInGetPosition": [
+"long",
+"ptr",
+"long"
+],
+"waveInMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"waveInOpen": [
+"ptr",
+"long",
+"ptr",
+"long",
+"long",
+"long"
+],
+"waveInPrepareHeader": [
+"long",
+"ptr",
+"long"
+],
+"waveInReset": [
+"long"
+],
+"waveInStart": [
+"long"
+],
+"waveInStop": [
+"long"
+],
+"waveInUnprepareHeader": [
+"long",
+"ptr",
+"long"
+],
+"waveOutBreakLoop": [
+"long"
+],
+"waveOutClose": [
+"long"
+],
+"waveOutGetDevCapsA": [
+"long",
+"ptr",
+"long"
+],
+"waveOutGetDevCapsW": [
+"long",
+"ptr",
+"long"
+],
+"waveOutGetErrorTextA": [
+"long",
+"ptr",
+"long"
+],
+"waveOutGetErrorTextW": [
+"long",
+"ptr",
+"long"
+],
+"waveOutGetID": [
+"long",
+"ptr"
+],
+"waveOutGetNumDevs": [],
+"waveOutGetPitch": [
+"long",
+"ptr"
+],
+"waveOutGetPlaybackRate": [
+"long",
+"ptr"
+],
+"waveOutGetPosition": [
+"long",
+"ptr",
+"long"
+],
+"waveOutGetVolume": [
+"long",
+"ptr"
+],
+"waveOutMessage": [
+"long",
+"long",
+"long",
+"long"
+],
+"waveOutOpen": [
+"ptr",
+"long",
+"ptr",
+"long",
+"long",
+"long"
+],
+"waveOutPause": [
+"long"
+],
+"waveOutPrepareHeader": [
+"long",
+"ptr",
+"long"
+],
+"waveOutReset": [
+"long"
+],
+"waveOutRestart": [
+"long"
+],
+"waveOutSetPitch": [
+"long",
+"long"
+],
+"waveOutSetPlaybackRate": [
+"long",
+"long"
+],
+"waveOutSetVolume": [
+"long",
+"long"
+],
+"waveOutUnprepareHeader": [
+"long",
+"ptr",
+"long"
+],
+"waveOutWrite": [
+"long",
+"ptr",
+"long"
+]
+}
